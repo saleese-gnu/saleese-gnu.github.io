@@ -19,6 +19,15 @@
                                     {{ page.vimeo-embed }}
                                 </div>
                             {% endif %}
+                        {% elsif page.type == "video" %}
+                            {% if page.video-file %}
+                                <div class="video-container">
+                                    <video controls playsinline preload="metadata" aria-label="{{ page.title | escape }} 시연 영상" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#000;">
+                                        <source src="{{ page.video-file | relative_url }}" type="video/mp4">
+                                        <a href="{{ page.video-file | relative_url }}">시연 영상 보기</a>
+                                    </video>
+                                </div>
+                            {% endif %}
                         {% elsif page.type == "youtube" %}
                             {% if page.yt-video-id %}
                                 <div class="video-container">
