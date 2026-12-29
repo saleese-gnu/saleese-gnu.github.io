@@ -38,8 +38,8 @@ jobs:
               page = root / (project + '-2026') / 'index.html'
               text = page.read_text(encoding='utf-8')
               assert all(title in text for title in ['기능적 요구사항', '품질적 요구사항', '제약사항', '발표자료']), project
-              assert '<iframe ' in text and 'https://www.youtube.com/embed/' in text, project
-              assert '<video ' not in text, project
+              assert '<video ' in text and 'type="video/mp4"' in text, project
+              assert 'youtube.com/embed/' not in text and '<iframe ' not in text, project
               assert 'source-check' not in text, project
               assert '<h4' in text and '&lt;h4' not in text, project
               assert '<li>' in text, project
